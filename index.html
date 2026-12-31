@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>顺路送 · 智能配送规划</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg" />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="assets/styles/app.css" />
+    <link rel="stylesheet" href="assets/styles/dialogs.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="assets/images/logo.svg" alt="" />
+        <strong>顺路送</strong>
+        <span>智能配送规划</span>
+      </div>
+      <nav>
+        <button data-do="history" aria-label="历史路线">
+          <i data-i="history"></i>
+          <span>历史路线</span>
+        </button>
+        <b></b>
+        <button data-do="settings" aria-label="设置">
+          <i data-i="settings"></i>
+          <span>设置</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="sheet" aria-label="配送站点管理">
+        <div class="intake">
+          <button class="scan" data-do="camera">
+            <span>
+              <strong>
+                <i data-i="camera"></i>
+                拍照识别面单
+              </strong>
+              <small>自动识别地址并定位</small>
+            </span>
+            <img src="assets/images/parcel.svg" alt="" />
+          </button>
+          <div class="quick">
+            <button data-do="album">
+              <i data-i="album"></i>
+              相册导入
+            </button>
+            <button data-do="add">
+              <i data-i="plus"></i>
+              手动添加
+            </button>
+          </div>
+        </div>
+        <div class="list-title">
+          <h1>
+            配送站点
+            <span id="count"></span>
+          </h1>
+          <button class="muted" data-do="clear">
+            <i data-i="trash"></i>
+            清空
+          </button>
+        </div>
+        <div id="stops" class="stops"></div>
+        <div class="foot">
+          <div class="options">
+            <button id="pref" data-do="pref">
+              <i data-i="sliders"></i>
+              <span>规划偏好</span>
+              <i data-i="down"></i>
+            </button>
+            <label>
+              <input id="return" type="checkbox" role="switch" />
+              <span></span>
+              返回起点
+            </label>
+          </div>
+          <div class="actions">
+            <button class="primary" id="go" data-do="plan">
+              <i data-i="route"></i>
+              智能规划路线
+            </button>
+            <button class="navbtn mobile" data-do="navigate">
+              <i data-i="amap"></i>
+              打开高德地图
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="atlas" aria-label="路线地图">
+        <div id="map"></div>
+        <div class="maphead">
+          <div class="keytag">
+            <i data-i="map"></i>
+            <strong>路线预览</strong>
+            <span id="mode">待选起点</span>
+          </div>
+          <div class="tools">
+            <button title="切换底图" aria-label="切换底图" data-do="layer">
+              <i data-i="layers"></i>
+            </button>
+            <button title="全屏地图" aria-label="全屏地图" data-do="full"><i data-i="full"></i></button>
+          </div>
+        </div>
+        <button id="mapStart" data-do="edit" data-k="0" hidden>
+          <i data-i="pin"></i>
+          <span>设置出发点</span>
+        </button>
+        <div class="map-side" hidden>
+          <div class="zoom">
+            <button aria-label="放大地图" data-do="in"><i data-i="plus"></i></button>
+            <button aria-label="缩小地图" data-do="out"><i data-i="minus"></i></button>
+          </div>
+          <button title="查看完整路线" aria-label="查看完整路线" data-do="fit">
+            <i data-i="focus"></i>
+          </button>
+        </div>
+        <div id="notice" hidden></div>
+        <div class="summary">
+          <div id="stats" aria-live="polite"></div>
+          <button class="navbtn desktop" data-do="navigate">
+            <i data-i="amap"></i>
+            打开高德地图
+          </button>
+        </div>
+      </section>
+    </main>
+    <input type="file" accept="image/*" capture="environment" hidden id="camera" />
+    <input type="file" accept="image/*" multiple hidden id="album" />
+    <div id="overlay" hidden>
+      <article
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="dialogTitle"
+        tabindex="-1"
+        id="dialog"
+      ></article>
+    </div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <!-- 使用有序的普通脚本，支持解压后直接打开 index.html。 -->
+    <script src="vendor/leaflet/leaflet.js"></script>
+    <script src="src/core/planner.js"></script>
+    <script src="src/core/route-state.js"></script>
+    <script src="src/core/delivery-address.js"></script>
+    <script src="src/services/geo.js"></script>
+    <script src="src/services/location.js"></script>
+    <script src="src/services/amap.js"></script>
+    <script src="src/services/stop-locator.js"></script>
+    <script src="src/ocr/ocr.js"></script>
+
+    <script src="src/ui/icons.js"></script>
+    <script src="src/ui/dialogs.js"></script>
+    <script src="src/ui/map.js"></script>
+    <script src="src/ui/route-list.js"></script>
+
+    <script src="src/features/settings.js"></script>
+    <script src="src/features/history.js"></script>
+    <script src="src/features/stops.js"></script>
+    <script src="src/features/scan.js"></script>
+    <script src="src/features/delivery.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 130" fill="none">
+<defs>
+<linearGradient id="top" x2=".65" y2=".86"><stop stop-color="#fff9ec"/><stop offset="1" stop-color="#ffdda9"/></linearGradient>
+<linearGradient id="left" x2=".9" y2=".9"><stop stop-color="#ffda9d"/><stop offset="1" stop-color="#ffb259"/></linearGradient>
+<linearGradient id="right" x2=".65" y2="1"><stop stop-color="#ffa644"/><stop offset="1" stop-color="#ef7d29"/></linearGradient>
+<linearGradient id="tape" x1="0" y1=".25" x2=".9" y2=".6"><stop stop-color="#ff9624"/><stop offset="1" stop-color="#ffba55"/></linearGradient>
+<linearGradient id="light" x1=".5" y1="0" x2=".5" y2="1"><stop stop-color="#e8fcff" stop-opacity="0"/><stop offset="1" stop-color="#e2fcff" stop-opacity=".5"/></linearGradient>
+<filter id="blur" x="-50%" width="200%" y="-100%" height="300%"><feGaussianBlur stdDeviation="4.5"/></filter>
+</defs>
+<g opacity=".22" stroke="#fff"><path d="M-9 106 188-7m-128 144L235 35M15 74 62 48m74 70 54-31" stroke-width="1.4"/><path d="m33 115 74-43m38 0 90-52" stroke-width="4"/></g>
+<ellipse cx="118" cy="112" rx="53" ry="7" fill="#0041b0" opacity=".48" filter="url(#blur)"/>
+<g transform="rotate(-8 113 65)">
+<path d="m66 45 53-22 45 20v50l-49 23-49-22z" fill="url(#right)"/>
+<path d="m66 45 49 20v51L66 94z" fill="url(#left)"/>
+<path d="m66 45 49 20 49-22-47-21z" fill="url(#top)"/>
+<path d="m85 37 50 19 12-5-50-19z" fill="url(#tape)"/>
+<path d="M135 56v19l3-3 3 1 3-4 3 1V51" fill="#f1791c"/>
+<path d="m73 66 21 9v23l-21-9z" fill="#fff5e7"/>
+<path d="m76 73 13 5m-13-2 9 4" stroke="#d39552" stroke-width="1.5"/><path d="m76.5 81.5 14 6" stroke="#996134" stroke-dasharray="1 1 2 1 .8 .7 .6 1.1" stroke-width="5"/>
+<path d="M66 45 115 65 164 43m-49 22v50" stroke="#fff" opacity=".45" stroke-width="1.5"/></g>
+<g stroke="#fff" stroke-width="3.3" stroke-linecap="round"><path d="M64 22H53q-5 0-5 5v12m123-17h11q5 0 5 5v12M64 106H53q-5 0-5-5V89m123 17h11q5 0 5-5V89"/></g>
+<path d="M39 32h156v34H39z" fill="url(#light)"/><path d="M39 66h156" stroke="#51fffb" stroke-width="6" filter="url(#blur)"/><path d="M39 66h156" stroke="#d9ffff" stroke-linecap="round" stroke-width="3"/>
+<path d="M23 34q7 0 7-8 0 8 7 8-7 0-7 8 0-8-7-8m145 63q5 0 5-6 0 6 5 6-5 0-5 6 0-6-5-6" fill="#fffef9"/></svg>
