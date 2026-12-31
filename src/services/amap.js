@@ -1,6 +1,7 @@
-// 输入和输出均使用高德坐标（GCJ-02）。只调用同源服务，凭据由服务端追加。
+// 输入和输出均使用高德坐标（GCJ-02）。线上构建仅注入 Worker 地址。
 (function () {
   'use strict';
+  const apiOrigin = '';
 
   const string = (value) => (typeof value === 'string' ? value.trim() : '');
   const list = (value) => (Array.isArray(value) ? value : []);
@@ -116,7 +117,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
     try {
-      const response = await fetch('api/amap/config', {
+      const response = await fetch(apiOrigin + 'api/amap/config', {
         signal: controller.signal,
         headers: { 'X-Shunlu': '1' },
         cache: 'no-store',
@@ -145,7 +146,7 @@
       if (signal) signal.addEventListener('abort', abort, { once: true });
       let data, code;
       try {
-        const response = await fetch('api/amap/query', {
+        const response = await fetch(apiOrigin + 'api/amap/query', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-Shunlu': '1' },
           body: JSON.stringify({ path, params }),
