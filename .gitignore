@@ -1,0 +1,13 @@
+# 公开仓库只跟踪网站资源与发布配置
+/*
+!/.gitignore
+!/.github/
+!/.nojekyll
+!/index.html
+!/src/
+!/assets/
+!/vendor/
+.env
+.env.*
+*.local.json
+node_modules/
