@@ -16,7 +16,7 @@ let state = RouteState.restore(saved('sessionStorage', STORE, null)),
   hasAmap = false,
   straight = false;
 
-// 先显示地图，网络查询和规划等项目配置加载完毕。浏览器不接触高德密钥。
+// 先显示地图，再根据可用的高德服务选择查询和规划方式。
 const configReady = Gaode.available().then((enabled) => {
   hasAmap = enabled;
 });
