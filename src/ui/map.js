@@ -26,9 +26,7 @@ const MapView = (() => {
     maxZoom: 19,
     noWrap: true,
   });
-  const att = L.control.attribution({ prefix: false, position: 'bottomleft' }),
-    copy =
-      '<a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">© OpenStreetMap 贡献者</a>';
+  const att = L.control.attribution({ prefix: false, position: 'bottomleft' });
   const group = L.layerGroup().addTo(map),
     arrows = L.layerGroup().addTo(map);
   let line = [],
@@ -164,7 +162,6 @@ const MapView = (() => {
     const tiles = backdrop !== 'grid' && positioned;
     if (!tiles && map.hasLayer(osm)) {
       map.removeLayer(osm);
-      att.removeAttribution(copy);
       att.remove();
       notice.hidden = true;
     }
@@ -190,7 +187,6 @@ const MapView = (() => {
       hasTiles = failed = false;
       osm.addTo(map);
       att.addTo(map);
-      att.addAttribution(copy);
     }
     if (line.length > 1) {
       const thin = map.getSize().x < 550,
@@ -268,7 +264,6 @@ const MapView = (() => {
         maxZoom: 19,
         noWrap: true,
       }).addTo(m);
-      L.control.attribution({ prefix: false }).addTo(m).addAttribution(copy);
       let ok = false,
         moved = false;
       layer.on('tileload', () => {
